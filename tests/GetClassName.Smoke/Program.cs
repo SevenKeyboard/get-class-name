@@ -59,7 +59,7 @@ internal static partial class Program
                 Check(GetClassName.TryGet(window, out string name) && name == expected,
                     "Default buffer returns the full Unicode class name.");
 
-                int[] counts = [1, 2, 3, 4, 5, expected.Length, expected.Length + 1, 1024, 2048];
+                int[] counts = [1, 2, 3, 4, 5, expected.Length, expected.Length + 1, 1024, 2048, int.MaxValue];
                 foreach (int count in counts)
                 {
                     name = "previous value";

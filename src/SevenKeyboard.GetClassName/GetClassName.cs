@@ -23,16 +23,16 @@ public static partial class GetClassName
         if (maxCount <= 0)
             return false;
 
-        char[] buffer = new char[maxCount];
-        fixed (char* className = buffer)
-        {
-            int length = GetClassNameNative(window, className, maxCount);
-            if (length == 0)
-                return false;
+        // The default already accommodates the Win32 class-name limit. Keep smaller
+        // caller limits for truncation without allocating from an arbitrary count.
+        int capacity = System.Math.Min(maxCount, 1024);
+        char* buffer = stackalloc char[capacity];
+        int length = GetClassNameNative(window, buffer, capacity);
+        if (length <= 0 || length >= capacity)
+            return false;
 
-            name = new string(className, 0, length);
-            return true;
-        }
+        name = new string(buffer, 0, length);
+        return true;
     }
 
     [LibraryImport("user32.dll", EntryPoint = "GetClassNameW")]
